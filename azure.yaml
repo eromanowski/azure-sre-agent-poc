@@ -1,0 +1,32 @@
+# Azure Developer CLI (azd) configuration
+# Run 'azd up' to provision and deploy, 'azd down' to teardown
+
+name: azure-sre-agent-poc
+metadata:
+  template: azure-sre-agent-poc
+
+services:
+  api:
+    project: ./api
+    language: js
+    host: appservice
+
+hooks:
+  postprovision:
+    shell: pwsh
+    run: |
+      Write-Host ""
+      Write-Host "========================================" -ForegroundColor Cyan
+      Write-Host "Deployment Complete!" -ForegroundColor Green
+      Write-Host "========================================" -ForegroundColor Cyan
+      Write-Host ""
+      Write-Host "Resources:" -ForegroundColor Yellow
+      Write-Host "  App URL: $env:AZURE_APP_URL" -ForegroundColor Green
+      if ($env:AZURE_SRE_AGENT_URL -and $env:AZURE_SRE_AGENT_URL -ne "") {
+        Write-Host "  SRE Agent: $env:AZURE_SRE_AGENT_URL" -ForegroundColor Green
+      }
+      Write-Host ""
+      Write-Host "Next Steps:" -ForegroundColor Yellow
+      Write-Host "  1. Configure incident response plan in SRE Agent (see SRE-AGENT-SETUP.md)"
+      Write-Host "  2. Run chaos experiment: .\start-chaos.ps1"
+      Write-Host ""

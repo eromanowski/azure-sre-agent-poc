@@ -1,0 +1,15 @@
+{
+  "name": "sre-test-api",
+  "version": "1.0.0",
+  "description": "Simple API for Azure SRE Agent + Chaos Studio PoC",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
